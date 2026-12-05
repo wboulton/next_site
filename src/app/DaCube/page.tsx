@@ -17,7 +17,7 @@ export default async function DaCubePage() {
     <WriteupLayout
       currentSlug="DaCube"
       title="DaCube"
-      subtitle="A Rubik's-cube crypto challenge from DeadFace CTF 2024."
+      subtitle="A Rubik's Cube crypto challenge from DeadFace CTF 2024."
     >
       <MarkdownRenderer content={markdown} imageBasePath="/writeups" />
     </WriteupLayout>

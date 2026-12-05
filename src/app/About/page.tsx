@@ -16,7 +16,7 @@ export default function AboutPage() {
               I&apos;m a junior at Purdue University in West Lafayette,
               Indiana, studying computer science with a focus on cybersecurity.
               I&apos;m involved in b01lers (Purdue's CTF team) and undergraduate research on
-              software supply chain security and supply chain optimizaiton.
+              software supply chain security and supply chain optimization.
               I am most interested in software supply chain and cloud security and quantum computing.
             </p>
 

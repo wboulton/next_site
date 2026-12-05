@@ -1,14 +1,14 @@
 # My Trail of Bits Internship
 
-I was very lucky to work at Trail of Bits this summer as an intern in the research and engineering team. I also recieved an offer to return in July after I graduate this Spring. I am super excited to come back and work on the top level security research with the Trail of Bits team; I could not have hoped to land in a better place after graduating.
+I was very lucky to work at Trail of Bits this summer as an intern in the research and engineering team. I also received an offer to return in July after I graduate this spring. I am super excited to come back and work on the top-level security research with the Trail of Bits team; I could not have hoped to land in a better place after graduating.
 
-This post is a little description of what I did over the summer, formatted mostly as if it were posted on the trail of bits blog. Enjoy!
+This post is a little description of what I did over the summer, formatted mostly as if it were posted on the Trail of Bits blog. Enjoy!
 
 # Streamlining agent development with Offsec Bench
 
-As many companies become more AI native ([including Trail of Bits](https://blog.trailofbits.com/2026/03/31/how-we-made-trail-of-bits-ai-native-so-far/)) we have seen an increasing demand for high-quality, tested, task-specific agents. At Trail of Bits, we have many bug-finding and exploitation agents that we use on all of our work from audits to [Patch the Planet](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/), and I don't see the importance of agent development diminishing any time soon.
+As many companies become more AI-native ([including Trail of Bits](https://blog.trailofbits.com/2026/03/31/how-we-made-trail-of-bits-ai-native-so-far/)), we have seen an increasing demand for high-quality, tested, task-specific agents. At Trail of Bits, we have many bug-finding and exploitation agents that we use on all of our work from audits to [Patch the Planet](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/), and I don't see the importance of agent development diminishing any time soon.
 
-Despite our engineers' experience and skill in LLM-augmented bug finding (as evidenced by [Patch the Planet](https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/), [AIxCC](https://blog.trailofbits.com/2025/08/09/trail-of-bits-buttercup-wins-2nd-place-in-aixcc-challenge/), etc.) we have an issue with the way many of our agents are developed and used. Most of our engineers use anecdotal or personal experience to develop their agents/harnesses, decide which models to use, or even select reasoning levels. Ideally, we would be able to measure and compare these agents efficiently to show what works and what doesn't, and to drive rapid improvement of already productive agentic systems.
+Despite our engineers' experience and skill in LLM-augmented bug finding (as evidenced by [Patch the Planet](https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/), [AIxCC](https://blog.trailofbits.com/2025/08/09/trail-of-bits-buttercup-wins-2nd-place-in-aixcc-challenge/), etc.), we have an issue with the way many of our agents are developed and used. Most of our engineers use anecdotal or personal experience to develop their agents/harnesses, decide which models to use, or even select reasoning levels. Ideally, we would be able to measure and compare these agents efficiently to show what works and what doesn't, and to drive rapid improvement of already productive agentic systems.
 
 That's why I spent the summer developing [Offsec Bench](), a tool designed to enable rapid testing, debugging, and optimization of Trail of Bits agents and harnesses.
 

@@ -1,6 +1,6 @@
 # Calling Convention
 
-When I competed in Bearcat World Tour CTF 2025 I came across this challenge towards the end of the ctf. This challenge provide the full C source code conveniently (although it was absolutely not necessary to complete this challenge).
+When I competed in Bearcat World Tour CTF 2025 I came across this challenge towards the end of the CTF. This challenge provided the full C source code conveniently (although it was absolutely not necessary to complete this challenge).
 
 ```C
 #include <stdio.h>
@@ -79,9 +79,9 @@ void vuln() {
 }
 ```
 
-This challenge immediately looks pretty straightforward, the vulnerablility is even labled. Simply pass 12 bytes to overflow 's' then the memory location of win(). 
+This challenge immediately looks pretty straightforward, the vulnerability is even labeled. Simply pass 12 bytes to overflow 's' then the memory location of win().
 
-However, the win function checks three keys which are checked before reading the flag. This means we will have to build a very simple ROP chain to set the keys to their expected values before calling the win function. Luckly, this is about as easy as any ROP challenge gets as we just need to figure out what functions need to be run and place their memory addresses after the overflow sequentially. 
+However, the win function checks three keys which are checked before reading the flag. This means we will have to build a very simple ROP chain to set the keys to their expected values before calling the win function. Luckily, this is about as easy as any ROP challenge gets as we just need to figure out what functions need to be run and place their memory addresses after the overflow sequentially.
 
 ```C
 void win() {
@@ -132,7 +132,7 @@ number3();
 win();
 ```
 
-After going into ghidra to check the offsets of each of these functions my solve script looked something like this:
+After going into Ghidra to check the offsets of each of these functions my solve script looked something like this:
 ```python
 from pwn import remote
 from pwn import *
@@ -160,4 +160,4 @@ run(conn, payload)
  
 conn.interactive()
 ```
-This produced the flag for a quick 500 point solve. 
+This produced the flag for a quick 500-point solve.

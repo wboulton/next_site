@@ -1,4 +1,4 @@
-I competed in UMDCTF for the first time this year. Besides the interesting (and fun) theming, this was a great ctf with a lot of interesting challenges. Here, I am going to write up one particularly interesting challenge _cmsc351_, which let me get some practice with my new [binary ninja](https://binary.ninja/) license.
+I competed in UMDCTF for the first time this year. Besides the interesting (and fun) theming, this was a great CTF with a lot of interesting challenges. Here, I am going to write up one particularly interesting challenge _cmsc351_, which let me get some practice with my new [Binary Ninja](https://binary.ninja/) license.
 
 # cmsc351
 In this challenge we are given a stripped binary:
@@ -7,7 +7,7 @@ ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, int
 ```
 and running it provides no output. 
 
-Immediately, I open the challenge in binary ninja and look for the main function:
+Immediately, I open the challenge in Binary Ninja and look for the main function:
 ```c
 fgets(&buf, 25, stdin);
 int32_t result;
@@ -35,7 +35,7 @@ else
     }
 }
 ```
-we see that this binary takes a 25 character input, runs some check ```sub_4079f0``` and prints the flag if the check returns any non-zero value.
+we see that this binary takes a 25-character input, runs some check ```sub_4079f0``` and prints the flag if the check returns any non-zero value.
 
 Now I can see that the binary is waiting for some input before printing out success or failure, so interacting with the binary looks like this:
 ```bash
@@ -67,15 +67,15 @@ My first thought is to just follow the 's' path 25 calls through and see what it
 
 Now there are two ways to solve this challenge.
 1. **brute force**:  
-    I can write a c script to guess all 2^25 strings of 's' and 't' until it finds one string that works. Doing this is probably not the fastest or best way to approach this problem, but it will let me move on to another challenge while my script does it's work.
+    I can write a C script to guess all 2^25 strings of 's' and 't' until it finds one string that works. Doing this is probably not the fastest or best way to approach this problem, but it will let me move on to another challenge while my script does its work.
 
 2. **rev**:  
-    I try to find a function that returns a number other than 0 and extract the function call graph with binary ninja.
+    I try to find a function that returns a number other than 0 and extract the function call graph with Binary Ninja.
 
-I chose to brute force during the ctf, but I came back to this challenge after the ctf was over to try the more sophisticated approach.
+I chose to brute force during the CTF, but I came back to this challenge after the CTF was over to try the more sophisticated approach.
 
 ## brute force
-First I wrote all of the possible input strings to a file using c:
+First I wrote all of the possible input strings to a file using C:
 ```c
 #define LENGTH (25)
 void generateCombinations(char *str) {
@@ -141,13 +141,13 @@ The flag suggests that they wanted me to use the call graph, so I came back to t
 
 The idea is that if I can find the function that returns non-zero values, I can then use some graph search algorithm (DFS or BFS) to find a call chain that will result in a correct solution.
 
-To start, I just went to the first function with the _sub_ prefix in binary ninja and conviently this function returns non-zero values. 
+To start, I just went to the first function with the _sub_ prefix in Binary Ninja and conveniently this function returns non-zero values.
 ```c
 int64_t result;
 result = arg1 + arg2 <= 0;
 return result;
 ```
-When I look at the cross references in binja, however, I do not see any calls for this function so I needed to look for another function. Based on this function, I think it may be a safe guess that whichever funciton we are looking for includes "return result" so using the search function in binja with type 'Text (Pseudo C)' I searched for all functions with the text "return result". This search returned two other functions: ```sub_40cfb0``` and ```sub_40e5a0```.
+When I look at the cross references in binja, however, I do not see any calls for this function so I needed to look for another function. Based on this function, I think it may be a safe guess that whichever function we are looking for includes "return result" so using the search function in binja with type 'Text (Pseudo C)' I searched for all functions with the text "return result". This search returned two other functions: ```sub_40cfb0``` and ```sub_40e5a0```.
 
 The first function:
 ```c
@@ -276,4 +276,4 @@ ttsstsssstsssttt
 ```
 On second thought, I probably could have included the change in arg2 as the weight of edges for the call graph to make a more sophisticated DFS, but this method managed to get a correct solution regardless.
 
-In the end, this solution is cool and makes good use of binary ninja, but it took me significantly longer than the brute-force solution, so I think I chose the right method during the ctf. 
+In the end, this solution is cool and makes good use of binary ninja, but it took me significantly longer than the brute-force solution, so I think I chose the right method during the CTF.

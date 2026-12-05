@@ -1,9 +1,9 @@
-This crypto challenge from DeadFace CTF 2024 involved a picture of a solved rubik's cube layout. 
+This crypto challenge from DeadFace CTF 2024 involved a picture of a solved Rubik's Cube layout.
 ![alt text](image-1.png)
 
 Each square is assigned a letter, representing a scrambled flag. 
-The encryption algorithm was cearly going to be some scramble such that the letters arranged to make a coherent flag. The challenge description mentioned that the picture came from communication between "deephax and mirveal". When we look into the GhostTown website and search for deephax, one of the threads included is 
-"AI Assistants: Game-Changer or Overhyped?". In this thread there is a message from Iamia415 that reveals the necessary rubik's cube scramble: 
+The encryption algorithm was clearly going to be some scramble such that the letters arranged to make a coherent flag. The challenge description mentioned that the picture came from communication between "deephax and mirveal". When we look into the GhostTown website and search for deephax, one of the threads included is
+"AI Assistants: Game-Changer or Overhyped?". In this thread there is a message from Iamia415 that reveals the necessary Rubik's Cube scramble:
 
 ![alt text](image.png)
 
