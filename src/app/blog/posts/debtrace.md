@@ -1,5 +1,5 @@
 # DebTrace
-I coauthored a software supply chain paper focused on analyzing Debian's reproducability project titled **DebTrace: Tracing, Verifying, and Revisiting a Decade of Debian Reproducibility** (read it [here](https://ieeexplore.ieee.org/abstract/document/11756178)). It was accepted to [ICSME 2026](https://conf.researchr.org/home/icsme-2026) and will be presented in the conference this fall.
+I coauthored a software supply chain paper focused on analyzing Debian's reproducability project titled **DebTrace: Tracing, Verifying, and Revisiting a Decade of Debian Reproducibility** (read it [here](https://ieeexplore.ieee.org/abstract/document/11756178)). It was accepted to [ICSME 2026](https://conf.researchr.org/home/icsme-2026) and presented this September.
 
 ## Background
 Debian was an early adopter and pioneer of [software reproducibility](https://wiki.debian.org/ReproducibleBuilds). They use thorough metadata logging to achive byte-for-byte reporducible builds. Debian [reports >93% reproducability](https://tests.reproducible-builds.org/debian/reproducible.html) for all source packages, meaning they are able to rebuild the same source and achieve an exact replica for ~93% of all apt packages. 
