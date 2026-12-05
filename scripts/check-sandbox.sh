@@ -2,8 +2,9 @@
 set -euo pipefail
 container=${1:-next-site}
 
-if ! docker exec "$container" /usr/bin/setpriv --no-new-privs \
-  /usr/bin/grep -q '^NoNewPrivs:[[:space:]]*1$' /proc/1/status; then
+supervisor_status=$(docker exec "$container" /usr/bin/setpriv --no-new-privs \
+  /usr/bin/cat /proc/1/status)
+if ! grep -q '^NoNewPrivs:[[:space:]]*1$' <<< "$supervisor_status"; then
   echo 'The nsjail supervisor must run with NoNewPrivs enabled.' >&2
   exit 1
 fi
