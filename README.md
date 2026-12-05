@@ -32,6 +32,10 @@ This allows namespace and mount setup for the named profile without changing
 host-wide AppArmor settings. The launch script selects it when Docker reports
 AppArmor support; a missing profile makes startup fail. Hosts without AppArmor
 still use the same nsjail, seccomp, filesystem and resource restrictions.
+On Docker Snap installations using `/var/snap/docker/` for the daemon data
+directory, the image entrypoint sets `no-new-privileges` before executing
+nsjail, after Docker enters the AppArmor profile. The health check and sandbox
+check set it before running their commands as well.
 
 ```bash
 docker build --pull -t next-site:latest .

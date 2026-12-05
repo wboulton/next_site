@@ -2,9 +2,15 @@
 set -euo pipefail
 container=${1:-next-site}
 
+if ! docker exec "$container" /usr/bin/setpriv --no-new-privs \
+  /usr/bin/grep -q '^NoNewPrivs:[[:space:]]*1$' /proc/1/status; then
+  echo 'The nsjail supervisor must run with NoNewPrivs enabled.' >&2
+  exit 1
+fi
+
 # Exercise a fresh jail using the running container's exact nsjail policies.
 # docker exec alone would run outside the jail and would not test isolation.
-docker exec -i "$container" /usr/local/bin/nsjail \
+docker exec -i "$container" /usr/bin/setpriv --no-new-privs /usr/local/bin/nsjail \
   --config /etc/nsjail/nsjail.cfg -- /usr/local/bin/node --input-type=module - <<'JS'
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

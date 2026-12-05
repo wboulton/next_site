@@ -96,7 +96,7 @@ USER node
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-    CMD ["node", "-e", "fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+    CMD ["/usr/bin/setpriv", "--no-new-privs", "/usr/local/bin/node", "-e", "fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
 
-ENTRYPOINT ["/usr/local/bin/nsjail", "--config", "/etc/nsjail/nsjail.cfg", "--"]
+ENTRYPOINT ["/usr/bin/setpriv", "--no-new-privs", "/usr/local/bin/nsjail", "--config", "/etc/nsjail/nsjail.cfg", "--"]
 CMD ["/usr/local/bin/node", "/app/server.js"]

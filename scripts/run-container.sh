@@ -6,11 +6,18 @@ image=${1:-next-site:latest}
 name=${2:-next-site}
 port=${3:-3000}
 
-apparmor_options=()
-case $(docker info --format '{{json .SecurityOptions}}') in
+docker_info=$(docker info --format '{{.DockerRootDir}}{{"\n"}}{{json .SecurityOptions}}')
+security_options=(--security-opt no-new-privileges=true)
+case "$docker_info" in
+  /var/snap/docker/*)
+    # Snap's AppArmor transition must complete before the entrypoint sets NNP.
+    security_options=()
+    ;;
+esac
+case "$docker_info" in
   *name=apparmor*)
     # Load docker/apparmor.profile on the Docker host before launching.
-    apparmor_options=(--security-opt apparmor=next-site-nsjail)
+    security_options+=(--security-opt apparmor=next-site-nsjail)
     ;;
 esac
 
@@ -21,10 +28,9 @@ exec docker run -d \
   --restart unless-stopped \
   --user 1000:1000 \
   --cap-drop ALL \
-  --security-opt no-new-privileges=true \
   --security-opt "seccomp=$repo_root/docker/seccomp.json" \
   --security-opt systempaths=unconfined \
-  "${apparmor_options[@]}" \
+  "${security_options[@]}" \
   --read-only \
   --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777 \
   --memory 512m \

@@ -24,6 +24,7 @@ profile next-site-nsjail flags=(attach_disconnected,mediate_deleted) {
   signal (receive) peer=unconfined,
   signal (receive) peer=runc,
   signal (receive) peer=docker-default,
+  signal (receive) peer=snap.docker.dockerd,
 
   deny /sys/** wklx,
   deny /proc/sys/** wklx,
